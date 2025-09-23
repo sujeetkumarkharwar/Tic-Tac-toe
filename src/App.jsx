@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
+import "./App.css";
 
 function Square({ value, onSquareClick, highlight }) {
   return (
@@ -24,7 +25,6 @@ function Board({ xIsNext, squares, onPlay }) {
 
   const result = calculateWinner(squares);
 
- 
   useEffect(() => {
     if (result.winner) {
       Swal.fire({
@@ -53,22 +53,37 @@ function Board({ xIsNext, squares, onPlay }) {
   }
 
   return (
-    <div className="text-center">
+    <div className="board">
       <div className="status">{status}</div>
       <div className="board-row">
-        <Square value={squares[0]} onSquareClick={() => handleClick(0)} highlight={result.line?.includes(0)} />
-        <Square value={squares[1]} onSquareClick={() => handleClick(1)} highlight={result.line?.includes(1)} />
-        <Square value={squares[2]} onSquareClick={() => handleClick(2)} highlight={result.line?.includes(2)} />
+        {squares.slice(0, 3).map((val, i) => (
+          <Square
+            key={i}
+            value={val}
+            onSquareClick={() => handleClick(i)}
+            highlight={result.line?.includes(i)}
+          />
+        ))}
       </div>
       <div className="board-row">
-        <Square value={squares[3]} onSquareClick={() => handleClick(3)} highlight={result.line?.includes(3)} />
-        <Square value={squares[4]} onSquareClick={() => handleClick(4)} highlight={result.line?.includes(4)} />
-        <Square value={squares[5]} onSquareClick={() => handleClick(5)} highlight={result.line?.includes(5)} />
+        {squares.slice(3, 6).map((val, i) => (
+          <Square
+            key={i + 3}
+            value={val}
+            onSquareClick={() => handleClick(i + 3)}
+            highlight={result.line?.includes(i + 3)}
+          />
+        ))}
       </div>
       <div className="board-row">
-        <Square value={squares[6]} onSquareClick={() => handleClick(6)} highlight={result.line?.includes(6)} />
-        <Square value={squares[7]} onSquareClick={() => handleClick(7)} highlight={result.line?.includes(7)} />
-        <Square value={squares[8]} onSquareClick={() => handleClick(8)} highlight={result.line?.includes(8)} />
+        {squares.slice(6, 9).map((val, i) => (
+          <Square
+            key={i + 6}
+            value={val}
+            onSquareClick={() => handleClick(i + 6)}
+            highlight={result.line?.includes(i + 6)}
+          />
+        ))}
       </div>
     </div>
   );
@@ -77,6 +92,8 @@ function Board({ xIsNext, squares, onPlay }) {
 export default function Game() {
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [currentMove, setCurrentMove] = useState(0);
+  const [darkMode, setDarkMode] = useState(false);
+
   const xIsNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove];
 
@@ -111,15 +128,33 @@ export default function Game() {
   });
 
   return (
-    <div className="game text-center">
-      <div className="game-board">
-        <Board xIsNext={xIsNext} squares={currentSquares} onPlay={handlePlay} />
-        <button className="restart-btn" onClick={restartGame}>
-          🔄 Restart
-        </button>
-      </div>
-      <div className="game-info">
-        <ol>{moves}</ol>
+    <div className={`game-container ${darkMode ? "dark" : "light"}`}>
+      <div className="game-card">
+        <div className="toggle-container">
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={darkMode}
+              onChange={() => setDarkMode(!darkMode)}
+            />
+            <span className="slider"></span>
+          </label>
+          <span>{darkMode ? "🌙 Dark" : "☀️ Light"}</span>
+        </div>
+
+        <div className="game-board">
+          <Board
+            xIsNext={xIsNext}
+            squares={currentSquares}
+            onPlay={handlePlay}
+          />
+          <button className="restart-btn" onClick={restartGame}>
+            🔄 Restart
+          </button>
+        </div>
+        <div className="game-info">
+          <ol>{moves}</ol>
+        </div>
       </div>
     </div>
   );

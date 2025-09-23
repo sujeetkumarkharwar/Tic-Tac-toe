@@ -1,22 +1,165 @@
-.text-center {
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+.game-container.light {
+  background: linear-gradient(135deg, #f0f4ff, #d6e0f5);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.4s, color 0.4s;
+}
+
+.game-container.dark {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f1f1f1;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.4s, color 0.4s;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   text-align: center;
+  max-width: 420px;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.game-container.dark .game-card {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.toggle-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background-color: #4cafef;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.board-row {
+  display: flex;
+  justify-content: center;
 }
 
 .square {
-  width: 60px;
-  height: 60px;
-  font-size: 24px;
-  margin: 5px;
+  width: 70px;
+  height: 70px;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 6px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.25);
   cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.square:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
 }
 
 .highlight {
-  background-color: yellow;
+  background: rgba(255, 255, 0, 0.6) !important;
+}
+
+.status {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
 }
 
 .restart-btn {
-  margin-top: 15px;
-  padding: 8px 15px;
+  margin-top: 20px;
+  padding: 10px 18px;
   font-size: 16px;
+  border-radius: 12px;
+  border: none;
   cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  transition: 0.3s ease;
+}
+
+.restart-btn:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.game-info ol {
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.game-info li button {
+  margin: 5px 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.25);
+  transition: 0.3s ease;
+}
+
+.game-info li button:hover {
+  background: rgba(255, 255, 255, 0.5);
 }
